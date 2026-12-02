@@ -44,7 +44,7 @@ if __name__=="__main__":
 
 
     ### RJMCMC
-    actions = [deplacer_vertex_prox]
+    actions = [deplacer_vertex_prox, ajouter_vertex, supprimer_vertex]
     
     solution = RJMCMC_reseau_traces(r0=reseau, traces=gps_tracks, perturbations=actions, objectif=objectif, arret=2000, plot=True, print_infos=True)
     print("Score initial : ", objectif(reseau=reseau, gps_tracks=gps_tracks, print_infos=True))

@@ -52,6 +52,7 @@ def T0_choix_delta(reseau, indices_actions, prob_perturbations, perturbations, t
         #tirage_au_sort, d'une des perturbations avec la loi de probabilite 
         #en entree
         action=random.choices(indices_actions,prob_perturbations)[0]
+        print(perturbations[action])
         #saut
         reseau_potentiel=reseau.copy()
         perturbations[action](reseau_potentiel,traces)
