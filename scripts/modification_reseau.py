@@ -57,16 +57,14 @@ def supprimer_arc(reseau, tracks):
 
 def supprimer_vertex(reseau, tracks):
     """
-    Supprime un arc d'une trace GPS.
-    L'arc correspond aux observations entre debut et fin inclus.
+    Supprime un vertex d'un arc du réseau.
     """
     r = rng.randint(0, len(reseau) - 1)
     trace = reseau.getTrack(r) # Sélectionne une trace au hasard
     debut = rng.randint(0, len(trace) - 1)
     fin = rng.randint(debut, len(trace) - 1)
-    print(len(trace))
-    print(debut, fin)
-    if debut < 0 or fin >= trace.size() or debut > fin:
+    # print(len(trace))
+    if len(trace) <= 2:
         print("Indices invalides")
         return trace
 
@@ -458,7 +456,12 @@ if __name__ == "__main__" :
 
     # Ajout d'un vertex
     ajouter_vertex(reseau, None)
-
+    supprimer_vertex(reseau, None)
+    supprimer_vertex(reseau, None)
+    supprimer_vertex(reseau, None)
+    supprimer_vertex(reseau, None)
+    supprimer_vertex(reseau, None)
+    supprimer_vertex(reseau, None)
     # Affichage après modification
     plt.plot(tracks.getX(), tracks.getY(), "ro-", label="Après")
     print("Nombre de vertex après :", len(tracks))
@@ -502,7 +505,7 @@ if __name__ == "__main__" :
     # supprimer_vertex(reseau)
 
     # Déplacer un vertex
-    deplacer_vertex(reseau, tracks)
+    # supprimer_vertex(reseau, tracks)
 
     # Affichage
     # for r in reseau:

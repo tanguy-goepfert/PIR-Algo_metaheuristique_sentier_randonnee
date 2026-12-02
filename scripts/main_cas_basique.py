@@ -37,9 +37,8 @@ if __name__=="__main__":
 
     ### RJMCMC
 
-    ## Parametres
-    actions = [deplacer_vertex_prox]
-
+    # Parametres
+    actions = [deplacer_vertex_prox, ajouter_vertex, supprimer_vertex]
 
     params = {
         "arret":10000,
@@ -52,11 +51,12 @@ if __name__=="__main__":
     prob_perturbations = np.ones(len(actions))/len(actions) # Equiprobabilité
 
 
-    ## Calcul
+    # Calcul
 
     solution = RJMCMC_reseau_traces(r0=reseau, traces=gps_tracks, perturbations=actions, objectif=objectif, params=params, plot=True, print_infos=True)
     print("Score initial : ", objectif(reseau=reseau, gps_tracks=gps_tracks, print_infos=True))
     print("Score solution : ", objectif(reseau=solution, gps_tracks=gps_tracks, print_infos=True))
+
 
 
     ### Affichage solution
