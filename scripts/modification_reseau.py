@@ -74,7 +74,7 @@ def supprimer_vertex(reseau, tracks):
 
     # Conserver les observations avant et après l'arc
     nouvelles_observations = (
-        observations[:debut] + observations[fin + 1:]
+        observations[:debut] + observations[debut + 1:]
     )
 
     trace.setObsList(nouvelles_observations)
