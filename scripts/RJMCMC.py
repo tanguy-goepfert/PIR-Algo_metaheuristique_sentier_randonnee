@@ -11,6 +11,7 @@ import random
 from modification_reseau import *
 from fonction_objectif import *
 import time
+from affiche_temp import affiche_temperature
 
 #%% fonctions
 
@@ -92,7 +93,10 @@ def T0_choix_alpha(delta=10, p0=0.8, T_final=0.01, duree_palier=100, N=20000):
     print("T0= ", T0)
     # Calcul alpha
     nb_palier = N // duree_palier
-    alpha = (T0 / T_final) ** (1/nb_palier)
+    if nb_palier == 0:
+        nb_palier = 1
+    alpha = (T0 / T_final) ** (2/nb_palier)
+    #alpha = 1.5
     print("alpha= ", alpha)
     return alpha
 
@@ -118,7 +122,7 @@ def temperature(i, delta=10, p0=0.8, alpha=2, duree_palier=100):
     except :
         return 0
 
-def RJMCMC_reseau_traces(r0,traces,perturbations,objectif,arret,prob_perturbations=[],plot=False, print_infos=True):
+def RJMCMC_reseau_traces(r0,traces,perturbations,objectif,params,prob_perturbations=[],plot=False, print_infos=True):
     """
     Parameters
     ----------
@@ -132,9 +136,8 @@ def RJMCMC_reseau_traces(r0,traces,perturbations,objectif,arret,prob_perturbatio
     objectif : TYPE fonction (modele -> float)
         DESCRIPTION : Evalue la qualite d'un reseau (de l'état donné d'un modèle)
         pour l'instant considéré comme 
-    arret : TYPE int
-        DESCRIPTION : Le nombre de saut a effectuer 
-        (changer en rayon de convergence ?)
+    params : TYPE dictionnaire
+        DESCRIPTION : parametres du rjmcmc (temperature)
         
     prob_perturbations : TYPE liste de float
         DESCRIPTION : contient les probabilites d'effectuer chaque action lors
@@ -164,14 +167,18 @@ def RJMCMC_reseau_traces(r0,traces,perturbations,objectif,arret,prob_perturbatio
     
     # Calcul initialisation température
     d0 = T0_choix_delta(reseau, indices_actions, prob_perturbations, perturbations, traces)
-    alpha = T0_choix_alpha(delta=d0, p0=0.4, T_final=0.01, duree_palier=10, N=arret)
+    alpha = T0_choix_alpha(delta=d0, p0=params["p0"], T_final=params["T_final"], duree_palier=params["duree_palier"], N=params["arret"])
+    T0 = -d0 / np.log(params["p0"])
+
+    # Affichage température
+    affiche_temperature(T0, alpha, params["duree_palier"], params["arret"])
 
     # Affichage
     if plot == True:
         init_affichage(reseau, traces)
 
     
-    for i in range(arret):
+    for i in range(params["arret"]):
         print("itération rjmcmc", i)
         ti=time.time()
         print('temps_calcul = ', ti-t0)
@@ -184,9 +191,10 @@ def RJMCMC_reseau_traces(r0,traces,perturbations,objectif,arret,prob_perturbatio
         #evaluation : si on minimise la fonction cout, on accepte, sinon on
         #tire au sort avec proba cout(i)/cout(i+1 potentiel)
 
-        #temp = temperature(i, delta=d0, alpha=alpha, duree_palier=100)
+        # temp = 0.01
+        temp = temperature(i, delta=d0, alpha=alpha, duree_palier=params["duree_palier"], p0=params["p0"])
 
-        temp = 0.01
+        
 
         cout_actuel = objectif(reseau=reseau, gps_tracks=traces, print_infos=False)
         cout_potentiel = objectif(reseau=reseau_potentiel, gps_tracks=traces, print_infos=False)
