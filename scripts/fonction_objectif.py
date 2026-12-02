@@ -119,7 +119,7 @@ def angle_deviation_moyen(arc):
     liste = []
     for i in range(len(arc)-1) :
         if i == 0 :
-            continue
+            return 0
         # i = 1
         pos_i = (arc.getObs(i).position.getX(), arc.getObs(i).position.getY())
         pos_i_moins1 = (arc.getObs(i-1).position.getX(), arc.getObs(i-1).position.getY())
@@ -129,7 +129,7 @@ def angle_deviation_moyen(arc):
         norme_u = np.linalg.norm(vec_u)
         norme_v = np.linalg.norm(vec_v)
         if norme_u == 0 or norme_v == 0: # Division par 0, deux points se superposent
-            continue
+            return 0
         # Calcul de l'angle
         cos_theta = produit_scalaire(vec_u, vec_v) / (norme_u * norme_v)
         theta = np.arccos(np.clip(cos_theta, -1.0, 1.0)) # Protection en cas d'arrondi
