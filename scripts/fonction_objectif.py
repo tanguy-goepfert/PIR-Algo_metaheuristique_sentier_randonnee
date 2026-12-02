@@ -8,6 +8,27 @@ from modification_reseau import *
 
 
 
+def cost_haussdorf_2(traces, arcs):
+    for trace in traces:
+        semi_haussdorf = 0
+        pq = [None, None]
+        for p in trace:
+            dmin = 1e300
+            for arc in arcs:
+                for q in arc:
+                    d = (p.position.E-q.position.E)**2 + (p.position.N-q.position.N)**2
+                    if d < dmin:
+                        qmin = q
+                        dmin = d
+            if dmin > semi_haussdorf: # On prend le max des dmin
+                pq = [p, qmin]
+                semi_haussdorf = dmin
+    plt.plot([pq[0].position.E, pq[1].position.E], [pq[0].position.N, pq[1].position.N], 'b--', linewidth=0.5)
+    # print("ici ",semi_haussdorf)
+    return semi_haussdorf
+
+    
+
 def distance_hausdorff(trace, arc):
     """
     Calcule la distance de Hausdorff discrète entre deux lignes (ensembles de points)
@@ -35,7 +56,8 @@ def distance_hausdorff(trace, arc):
     H21 = np.min(dist_matrix, axis=0)
 
     # La somme des maximums de ces minimums
-    return np.max(H12) #+ np.max(H21)
+    # print("LA ", np.max(H12))
+    return np.max(H12) + np.max(H21)
 
 def distance_moyenne(trace1, trace2):
     """
@@ -124,6 +146,8 @@ def objectif(gps_tracks, reseau, print_infos=False) :
     m = len(reseau)
     # print("Nombre de comparaisons :", n*m)
 
+
+    # Distance de Hausdorff
     H = []
     for i in range(n): # Pour chaque trace du réseau
         H_i = []
@@ -142,7 +166,7 @@ def objectif(gps_tracks, reseau, print_infos=False) :
         H.append(H_i_min)
 
     cout_H = np.mean(H)
-
+    #cout_H = cost_haussdorf_2(gps_tracks, reseau)
 
     ### Distance moyenne 
     M = []
@@ -157,8 +181,8 @@ def objectif(gps_tracks, reseau, print_infos=False) :
             dM = distance_moyenne(trace_i, arc_j)
             M_i.append(dM)
         # On garde la distance de Hausdorf min : seulement la distance moyenne avec l'arc le plus proche
-        M_i_min = min(H_i)
-        M.append(H_i_min)
+        M_i_min = min(M_i)
+        M.append(M_i_min)
         
     cout_M = np.mean(M)
 
@@ -168,7 +192,7 @@ def objectif(gps_tracks, reseau, print_infos=False) :
     for j in range(m): # Pour chaque arc
         arc_j = reseau.getTrack(j)
         if autointersection(arc_j): # Autointersections
-            couts_I += 100
+            couts_I += 100000
         for k in range(j): # Si l'arc intersecte un des arcs précédemment traités :
             arc_k = reseau.getTrack(k)
             if tkl.util.intersects(arc_j, arc_k): # Intersections avec d'autres arcs
@@ -181,9 +205,8 @@ def objectif(gps_tracks, reseau, print_infos=False) :
         arc_j = reseau.getTrack(j)
         D_j = angle_deviation_moyen(arc_j)
         cout_D += D_j
-    #cout_D = cout_D/2
 
-    cout = cout_H  #+ couts_I + cout_M + cout_D
+    cout = cout_H  + couts_I + cout_M + cout_D*0.1
 
     # Pour débugger
     if print_infos :
@@ -225,21 +248,29 @@ if __name__ == "__main__" :
     tkl.seed(2)
     reseau = traces_random(nb=1, sinuosite=0.5)
     # Sous échantillonage
-    reseau[0].resample(npts=5)
+    reseau[0].resample(npts=15)
 
-    angle_deviation_moyen(reseau[0])
+    #angle_deviation_moyen(reseau[0])
+
+
+    # # Hausdorff prof :
+    # plt.figure(figsize=(8, 6))
+    # cost_haussdorf_2(gps_tracks, reseau)
+
+
+
 
 
     # ----------------------------------------------------------
     # Affichage
     # ----------------------------------------------------------
 
-    plt.figure(figsize=(8, 6))
-
-    # # Affichage des traces
     
-    # for t in tracks:
-    #     plt.plot(t.getX(), t.getY(), linewidth=1, color='black')
+
+    # Affichage des traces
+    
+    for t in tracks:
+        plt.plot(t.getX(), t.getY(), linewidth=1, color='black')
     
     # Reseau par dessus
     for t in reseau:
@@ -250,6 +281,8 @@ if __name__ == "__main__" :
     # # Fonction objectif
     # # -----------------------------------------------------------
     
-    # print("resultat obj ", objectif(reseau, gps_tracks))
+    print("resultat obj ", objectif(reseau, gps_tracks))
 
+    plt.axis('equal')   # ajuste les limites pour avoir la même échelle
     plt.show()
+
