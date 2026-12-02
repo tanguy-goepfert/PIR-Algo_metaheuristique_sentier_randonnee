@@ -285,3 +285,4 @@ if __name__ == "__main__" :
 
     plt.axis('equal')   # ajuste les limites pour avoir la même échelle
     plt.show()
+
