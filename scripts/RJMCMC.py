@@ -63,7 +63,7 @@ def T0_choix_delta(reseau, indices_actions, prob_perturbations, perturbations, t
         print("ecart_cout= ", ecart_cout)
         if ecart_cout > 0 :
             liste_delta.append(ecart_cout)
-    delta=np.mean(liste_delta)
+    delta=np.median(liste_delta)
     print("delta=",delta)
     return delta
 
@@ -185,6 +185,7 @@ def RJMCMC_reseau_traces(r0,traces,perturbations,objectif,params,prob_perturbati
         #tirage_au_sort, d'une des perturbations avec la loi de probabilite 
         #en entree
         action=random.choices(indices_actions,prob_perturbations)[0]
+        print(perturbations[action])
         #saut
         reseau_potentiel=reseau.copy()
         perturbations[action](reseau_potentiel,traces)

@@ -47,6 +47,7 @@ def distance_hausdorff(trace, arc):
 
     # Calcul de la matrice des distances euclidiennes entre chaque point de ligne_trace et ligne_arc
     # ligne_trace: shape (N, D), ligne_arc: shape (M, D) (D -> dimension : 2 ou 3)
+
     diff = ligne_trace[:, np.newaxis, :] - ligne_arc[np.newaxis, :, :]
     dist_matrix = np.linalg.norm(diff, axis=-1)
 
