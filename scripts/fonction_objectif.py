@@ -2,6 +2,8 @@ import math
 import statistics
 import numpy as np
 import time
+import tracklib as trk
+import scipy.signal
 from shapely.geometry import LineString
 from initialisation_jeu_de_trace import *
 from modification_reseau import *
@@ -117,7 +119,7 @@ def angle_deviation_moyen(arc):
     liste = []
     for i in range(len(arc)-1) :
         if i == 0 :
-            continue
+            return 0
         # i = 1
         pos_i = (arc.getObs(i).position.getX(), arc.getObs(i).position.getY())
         pos_i_moins1 = (arc.getObs(i-1).position.getX(), arc.getObs(i-1).position.getY())
@@ -127,7 +129,7 @@ def angle_deviation_moyen(arc):
         norme_u = np.linalg.norm(vec_u)
         norme_v = np.linalg.norm(vec_v)
         if norme_u == 0 or norme_v == 0: # Division par 0, deux points se superposent
-            continue
+            return 0
         # Calcul de l'angle
         cos_theta = produit_scalaire(vec_u, vec_v) / (norme_u * norme_v)
         theta = np.arccos(np.clip(cos_theta, -1.0, 1.0)) # Protection en cas d'arrondi
@@ -136,7 +138,52 @@ def angle_deviation_moyen(arc):
 
     return np.mean(liste)*180/np.pi
         
+def carte_chaleur(gps_tracks,reseau,resolution=5):
+    margin = 0
+    resolution = (resolution,resolution) #5m par defaut
+    raster_tracks = trk.Raster(bbox=gps_tracks.bbox() + reseau.bbox() #bbox contenant les deux bbox
+                               , resolution=resolution, margin=margin,
+                        align=trk.BBOX_ALIGN_CENTER)
+    
+    #compte les traces sur chaque pixel
+    heatMap_tracks = raster_tracks.addAFMap("uid")
+    heatMap_tracks.addCountDistinct()
+    #ajout d'id sur les traces
+    cpt = 1
+    for trace in gps_tracks:
+        trace.uid = cpt
+        cpt += 1
 
+    trk.summarize(gps_tracks, raster_tracks) #rasterise les gps_tracks
+    #recupere les valeurs
+    grille_tracks = heatMap_tracks['count_distinct'].getGrid().values
+    #construcion de la grille des maximum locaux
+    grille_max=np.zeros((len(grille_tracks),len(grille_tracks[0]))) 
+    local_max = scipy.signal.argrelextrema(grille_tracks,np.greater)
+    for i in range(len(local_max[0])):
+        grille_max[local_max[0][i]][local_max[1][i]]=1
+    
+    ### on genere le raster du reseau pour comparer
+    raster_reseau = trk.Raster(bbox=gps_tracks.bbox() + reseau.bbox() #on garde la meme bbox
+                               , resolution=resolution, margin=margin,
+                        align=trk.BBOX_ALIGN_CENTER)
+    
+    #compte les traces sur chaque pixel
+    heatMap_reseau = raster_reseau.addAFMap("uid")
+    heatMap_reseau.addCountDistinct()
+    #ajout d'id sur les traces
+    cpt = 1
+    for trace in reseau:
+        trace.uid = cpt
+        cpt += 1
+
+    trk.summarize(reseau, raster_reseau) #rasterise le reseau
+    grille_reseau=heatMap_reseau['count_distinct'].getGrid().values
+    
+    #on compare le raster du reseau et les max locaux de la carte de chaleur
+    resultat = np.count_nonzero((grille_reseau > 0) * grille_max)
+    
+    return -resultat #si on a des matchs le cout diminue
 
 def objectif(gps_tracks, reseau, print_infos=False) :
     """
@@ -206,15 +253,18 @@ def objectif(gps_tracks, reseau, print_infos=False) :
         arc_j = reseau.getTrack(j)
         D_j = angle_deviation_moyen(arc_j)
         cout_D += D_j
-
-    cout = cout_H  + couts_I + cout_M + cout_D*0.1
+    
+    ### Carte de chaleur
+    cout_C = 0
+    cout_C += carte_chaleur(gps_tracks, reseau)
+    
+    cout = cout_H  + couts_I + cout_M + cout_D*0.1 + cout_C
 
     # Pour débugger
     if print_infos :
-        print("H: ",cout_H, "I: ", couts_I, "M: ", cout_M, "D: ", cout_D)
+        print("H: ",cout_H, "I: ", couts_I, "M: ", cout_M, "D: ", cout_D, "C: ", cout_C)
     
     return cout
-
 
 
 
