@@ -163,13 +163,12 @@ def RJMCMC_reseau_traces(r0,traces,perturbations,objectif,arret,prob_perturbatio
     
     # Calcul initialisation température
     d0 = T0_choix_delta(reseau, indices_actions, prob_perturbations, perturbations, traces)
-    alpha = T0_choix_alpha(delta=d0, p0=0.8, T_final=0.01, duree_palier=100, N=20000)
+    alpha = T0_choix_alpha(delta=d0, p0=0.4, T_final=0.01, duree_palier=10, N=arret)
 
     # Affichage
     if plot == True:
         init_affichage(reseau, traces)
 
-    
     
     for i in range(arret):
         print("itération rjmcmc", i)
@@ -184,7 +183,9 @@ def RJMCMC_reseau_traces(r0,traces,perturbations,objectif,arret,prob_perturbatio
         #evaluation : si on minimise la fonction cout, on accepte, sinon on
         #tire au sort avec proba cout(i)/cout(i+1 potentiel)
 
-        temp = temperature(i, delta=d0, alpha=alpha, duree_palier=100)
+        #temp = temperature(i, delta=d0, alpha=alpha, duree_palier=100)
+
+        temp = 0.01
 
         cout_actuel = objectif(reseau=reseau, gps_tracks=traces, print_infos=False)
         cout_potentiel = objectif(reseau=reseau_potentiel, gps_tracks=traces, print_infos=False)
