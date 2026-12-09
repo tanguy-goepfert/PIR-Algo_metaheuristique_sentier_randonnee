@@ -253,9 +253,13 @@ def objectif(gps_tracks, reseau, print_infos=False) :
         arc_j = reseau.getTrack(j)
         D_j = angle_deviation_moyen(arc_j)
         cout_D += D_j
+    if m > 0:
+        cout_D /= m
     
     
-    cout = cout_H  + couts_I + cout_M + cout_D*0.8 
+
+    cout = cout_H  + couts_I + cout_M + cout_D*0.5
+    
     # A faire : faire des moyennes de moyennes et non des sommes de moyennes.
 
     # Pour débugger
