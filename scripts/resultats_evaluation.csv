@@ -1,0 +1,22 @@
+﻿Indicateur;Métrique;Valeur;Unité
+Paramètres;Pas d'échantillonnage;0.3;m
+Paramètres;Tolérance;2;m
+Positionnement;RMSE réseau -> référence;7.765;m
+Positionnement;RMSE référence -> réseau;7.159;m
+Positionnement;RMSE bidirectionnelle;7.462;m
+Positionnement;Distance de Hausdorff;18.83;m
+Positionnement;Distance moyenne R -> G;6.293;m
+Positionnement;Distance moyenne G -> R;5.64;m
+Positionnement;Distance moyenne globale;5.967;m
+Forme;RMSE avant recalage;7.462;m
+Forme;RMSE minimale après roto-translation;4.556;m
+Forme;Rotation optimale;176.247;°
+Forme;Translation optimale X;9.699;m
+Forme;Translation optimale Y;13.479;m
+Forme;Réduction de la RMSE;38.94;%
+Reconstruction;Taux de couverture;29.45;%
+Reconstruction;Taux de précision;25.44;%
+Reconstruction;F1-score;27.3;%
+Longueur;Longueur de référence;152.47;m
+Longueur;Longueur reconstruite;178.64;m
+Longueur;Erreur relative de longueur;17.16;%
