@@ -29,8 +29,6 @@ def cost_haussdorf_2(traces, arcs):
     # print("ici ",semi_haussdorf)
     return semi_haussdorf
 
-    
-
 def distance_hausdorff(trace, arc):
     """
     Calcule la distance de Hausdorff discrète entre deux lignes (ensembles de points)
@@ -119,7 +117,7 @@ def angle_deviation_moyen(arc):
     liste = []
     for i in range(len(arc)-1) :
         if i == 0 :
-            return 0
+            continue
         # i = 1
         pos_i = (arc.getObs(i).position.getX(), arc.getObs(i).position.getY())
         pos_i_moins1 = (arc.getObs(i-1).position.getX(), arc.getObs(i-1).position.getY())
@@ -129,11 +127,14 @@ def angle_deviation_moyen(arc):
         norme_u = np.linalg.norm(vec_u)
         norme_v = np.linalg.norm(vec_v)
         if norme_u == 0 or norme_v == 0: # Division par 0, deux points se superposent
-            return 0
+            continue
         # Calcul de l'angle
         cos_theta = produit_scalaire(vec_u, vec_v) / (norme_u * norme_v)
         theta = np.arccos(np.clip(cos_theta, -1.0, 1.0)) # Protection en cas d'arrondi
-
+        
+        if theta > np.pi / 4 : # Pénaliser les angles supérieurs à 90 degres.
+            theta *= 10
+        print(round(theta, 3))
         liste.append(theta)
 
     return np.mean(liste)*180/np.pi
@@ -281,30 +282,32 @@ if __name__ == "__main__" :
     tkl.seed(110) #bloque l'aléatoire
     tracks = traces_random(nb=1, sinuosite=0.1)
 
-
-    # ----------------------------------------------------------
-    # Bruitage 
-    # ----------------------------------------------------------
-
-    gps_tracks = bruitage(tracks, 1)
+    print("Result : ", angle_deviation_moyen(tracks[0]))
 
 
-    # ----------------------------------------------------------
-    # Generer le réseau
-    # ----------------------------------------------------------
+    # # ----------------------------------------------------------
+    # # Bruitage 
+    # # ----------------------------------------------------------
 
-    # reseau = random_tirage_track(gps_tracks, nbre_arcs=2)
-    tkl.seed(2)
-    reseau = traces_random(nb=1, sinuosite=0.5)
-    # Sous échantillonage
-    reseau[0].resample(npts=15)
-
-    #angle_deviation_moyen(reseau[0])
+    # gps_tracks = bruitage(tracks, 1)
 
 
-    # # Hausdorff prof :
-    # plt.figure(figsize=(8, 6))
-    # cost_haussdorf_2(gps_tracks, reseau)
+    # # ----------------------------------------------------------
+    # # Generer le réseau
+    # # ----------------------------------------------------------
+
+    # # reseau = random_tirage_track(gps_tracks, nbre_arcs=2)
+    # tkl.seed(2)
+    # reseau = traces_random(nb=1, sinuosite=0.5)
+    # # Sous échantillonage
+    # reseau[0].resample(npts=15)
+
+    # #angle_deviation_moyen(reseau[0])
+
+
+    # # # Hausdorff prof :
+    plt.figure(figsize=(8, 6))
+    # # cost_haussdorf_2(gps_tracks, reseau)
 
 
 
@@ -321,17 +324,17 @@ if __name__ == "__main__" :
     for t in tracks:
         plt.plot(t.getX(), t.getY(), linewidth=1, color='black')
     
-    # Reseau par dessus
-    for t in reseau:
-        plt.plot(t.getX(), t.getY(), linewidth=2, color='blue')
+    # # Reseau par dessus
+    # for t in reseau:
+    #     plt.plot(t.getX(), t.getY(), linewidth=2, color='blue')
 
     
-    # # -----------------------------------------------------------
-    # # Fonction objectif
-    # # -----------------------------------------------------------
+    # # # -----------------------------------------------------------
+    # # # Fonction objectif
+    # # # -----------------------------------------------------------
     
-    print("resultat obj ", objectif(reseau, gps_tracks))
+    # print("resultat obj ", objectif(reseau, gps_tracks))
 
-    plt.axis('equal')   # ajuste les limites pour avoir la même échelle
+    # plt.axis('equal')   # ajuste les limites pour avoir la même échelle
     plt.show()
 
