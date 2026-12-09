@@ -31,22 +31,22 @@ if __name__=="__main__":
     ### Importer les traces GPS
     projet = Path(__file__).resolve().parent.parent   # → projet/
     dossier_octobre = projet / "Octobre_rose"              # → projet/octobre
-    fichier = dossier_octobre / "Titouan_Piel_21_tours.gpx"
+    fichier = dossier_octobre / "Titouan_Piel_21_tours_decoupe.gpx"
 
     tracks = tkl.TrackReader.readFromGpx(fichier)
 
-    # tracks = traces_random(nb=1, sinuosite=0.1) # Vérité terrain
+    
     # # Sous échantillonage
     # tracks[0].resample(npts=30)
 
     # # Bruitage 
     # gps_tracks = bruitage(tracks, 3) # Données gps
 
-    # ### Initialisation d'un premier réseau 
-    # tkl.seed(2)#2
-    # reseau = traces_random(nb=1, sinuosite=0.5)
-    # # Sous échantillonage
-    # reseau[0].resample(npts=30)
+    ### Initialisation d'un premier réseau 
+    tkl.seed(2)#2
+    reseau = traces_random(nb=1, sinuosite=0.5)
+    # Sous échantillonage
+    reseau[0].resample(npts=30)
 
 
     # ### RJMCMC
@@ -82,12 +82,10 @@ if __name__=="__main__":
     for t in tracks:
         plt.plot(t.getX(), t.getY(), linewidth=1, color='black')
     
-    # # Reseau init par dessus
-    # for t in reseau:
-    #     plt.plot(t.getX(), t.getY(), linewidth=3, color='blue')
+    # Reseau init par dessus
+    for r in reseau:
+        plt.plot(r.getX(), r.getY(), linewidth=3, color='blue')
 
     # for s in solution:
     #     plt.plot(s.getX(), s.getY(), linewidth=2, color='red')
     plt.show()
-
-

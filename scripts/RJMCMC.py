@@ -198,7 +198,7 @@ def RJMCMC_reseau_traces(r0,traces,perturbations,objectif,params,prob_perturbati
         
 
         cout_actuel = objectif(reseau=reseau, gps_tracks=traces, print_infos=False)
-        cout_potentiel = objectif(reseau=reseau_potentiel, gps_tracks=traces, print_infos=False)
+        cout_potentiel = objectif(reseau=reseau_potentiel, gps_tracks=traces, print_infos=True)
         
         rapport =  min(1,np.exp(
                             -(cout_potentiel-cout_actuel)

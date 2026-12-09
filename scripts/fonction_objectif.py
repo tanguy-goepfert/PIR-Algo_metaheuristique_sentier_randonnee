@@ -132,9 +132,12 @@ def angle_deviation_moyen(arc):
         cos_theta = produit_scalaire(vec_u, vec_v) / (norme_u * norme_v)
         theta = np.arccos(np.clip(cos_theta, -1.0, 1.0)) # Protection en cas d'arrondi
         
-        if theta > np.pi / 4 : # Pénaliser les angles supérieurs à 90 degres.
-            theta *= 10
-        print(round(theta, 3))
+        # if theta > np.pi / 4 : # Pénaliser les angles supérieurs à 90 degres.
+        #     theta *= 10
+
+        if theta < np.pi / 4 : # Pénaliser les angles supérieurs à 90 degres.
+            theta = 0
+        #print(round(theta, 3))
         liste.append(theta)
 
     return np.mean(liste)*180/np.pi
@@ -256,7 +259,7 @@ def objectif(gps_tracks, reseau, print_infos=False) :
         cout_D += D_j
     
     
-    cout = cout_H  + couts_I + cout_M + cout_D*0.8 
+    cout = cout_H  + couts_I + cout_M + cout_D*0.5
     # A faire : faire des moyennes de moyennes et non des sommes de moyennes.
 
     # Pour débugger
