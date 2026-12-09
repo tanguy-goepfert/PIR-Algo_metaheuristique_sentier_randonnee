@@ -254,16 +254,13 @@ def objectif(gps_tracks, reseau, print_infos=False) :
         D_j = angle_deviation_moyen(arc_j)
         cout_D += D_j
     
-    ### Carte de chaleur
-    cout_C = 0
-    cout_C += carte_chaleur(gps_tracks, reseau)
     
-    cout = cout_H  + couts_I + cout_M + cout_D*0.8 + cout_C
+    cout = cout_H  + couts_I + cout_M + cout_D*0.8 
     # A faire : faire des moyennes de moyennes et non des sommes de moyennes.
 
     # Pour débugger
     if print_infos :
-        print("H: ",cout_H, "I: ", couts_I, "M: ", cout_M, "D: ", cout_D, "C: ", cout_C)
+        print("H: ",cout_H, "I: ", couts_I, "M: ", cout_M, "D: ", cout_D)
     
     return cout
 
