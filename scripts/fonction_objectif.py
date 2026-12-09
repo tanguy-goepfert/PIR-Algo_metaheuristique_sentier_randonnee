@@ -240,7 +240,7 @@ def objectif(gps_tracks, reseau, print_infos=False) :
     for j in range(m): # Pour chaque arc
         arc_j = reseau.getTrack(j)
         if autointersection(arc_j): # Autointersections
-            couts_I += 100000
+            couts_I += 10000000
         for k in range(j): # Si l'arc intersecte un des arcs précédemment traités :
             arc_k = reseau.getTrack(k)
             if tkl.util.intersects(arc_j, arc_k): # Intersections avec d'autres arcs
@@ -254,15 +254,13 @@ def objectif(gps_tracks, reseau, print_infos=False) :
         D_j = angle_deviation_moyen(arc_j)
         cout_D += D_j
     
-    ### Carte de chaleur
-    cout_C = 0
-    cout_C += carte_chaleur(gps_tracks, reseau)
     
-    cout = cout_H  + couts_I + cout_M + cout_D*0.1 + cout_C
+    cout = cout_H  + couts_I + cout_M + cout_D*0.8 
+    # A faire : faire des moyennes de moyennes et non des sommes de moyennes.
 
     # Pour débugger
     if print_infos :
-        print("H: ",cout_H, "I: ", couts_I, "M: ", cout_M, "D: ", cout_D, "C: ", cout_C)
+        print("H: ",cout_H, "I: ", couts_I, "M: ", cout_M, "D: ", cout_D)
     
     return cout
 
