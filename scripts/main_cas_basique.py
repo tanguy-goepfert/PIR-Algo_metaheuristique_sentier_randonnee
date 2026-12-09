@@ -11,6 +11,7 @@ from fonction_objectif import *
 from RJMCMC import *
 import csv
 
+
 if __name__=="__main__":
     
     
