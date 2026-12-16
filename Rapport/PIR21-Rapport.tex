@@ -48,7 +48,7 @@
 
 \noindent\textbf{Mots-clés :} à compléter
 
-\begin{figure}[h!]
+\begin{figure}[!htbp]
   \centering
   \cadre{figure_principe.png}
   \caption{Principe de la comparaison perçue}
@@ -71,9 +71,32 @@ De nombreuses recherches ont étées menées sur le sujet. Notre projet est axé
 \section{Contexte et état de l'art}
 \label{sec:contexte}
 La haute montagne étant un milieu difficile d'accès pour mener des actions/interventions/levés/opérations, les traces enregistrées en grand nombre par les utilisateurs est une données précieuse qu'il faut exploiter au mieux.
-La majorité des études qui ont étées menées sur le sujet sont adaptées spécifiquements aux réseaux urbains ou routier. La présence de hors sentier dans les données et la qualité parfois assez médiocre des signaux GPS réceptionnés rend leur application  inadaptée dans notre contexte (cf sujet). 
+La majorité des études qui ont étées menées sur le sujet sont adaptées spécifiquements aux réseaux urbains ou routier. La présence de hors sentier dans les données et la qualité parfois assez médiocre des signaux GPS réceptionnés rend leur application  inadaptée dans notre contexte (cf. sujet). 
 
-Dans le cadre des sentiers de randonnée, des workflows existent pour utiliser les 
+Dans le cadre des sentiers de randonnée, des workflows existent pour notre utilisation (création de carte de chaleur, crétion d'un squelette central, segmentation, calcul de médianes). Nous souhaitons cependant employer une méthode différente utilisant des métaheuristiques d’optimisation. Ce type d'algorithme à la particularité d'autoriser la dégradation d'un réseau intermédiaire pour se rapprocher d'une solution plus optimale.
+
+A faire : compléter l'état de l'art. 
+
+
+
+\section{Concept}
+\label{sec:concept}
+\subsection{Des traces GPS, un réseau initial.}
+En entrée du problèmes, nous avons des données : les traces GPS des utilisateurs. Notre objectif est de trouver le réseau solution qui limite au maximum le cout entre le jeu de traces GPS et ce réseau. 
+
+\subsection{Définitions}
+Dans la suite du rapports, nous utiliserons des termes spécifiques que nous nous sommes apropriés pour faciliter la compréhension du sujet. 
+Commençons par les définir pour éviter toute confusion. 
+\begin{itemize}
+    \item[\textbullet] \textbf{Trace GPS :} Ce sont les données qui proviennent du terrain, la succession des mesures de positions d'un recepteur GNSS. Elle donne une idée de la position du sentier sans pour autant être complètement fidèle à la réalité (hors sentier, erreurs de mesure,...)
+    \item[\textbullet] \textbf{Vertex :} Un vertex est un point de coordonnées (X, Y) qui compose un arc. 
+    \item[\textbullet] \textbf{Noeud :} Un Noeud est un vertex particulier. Il est l'origine ou l'extrémité d'un arc : il est relié à l'ensemble du graphe par une, trois ou plus de connections. Les noeuds de valence 2 (deux connections) sont des vertex.
+    \item[\textbullet] \textbf{Arc :} Partie élémentaire du réseau. C'est un ensemble de deux noeuds et de vertex qui forment une ligne. 
+    \item[\textbullet] \textbf{Réseau :} Ensemble d'arcs organisé pour correspondre au mieux aux traces GPS. Il est entièrement conceptuel et on cherche à le faire représenter au mieux la réalité terrain. 
+\end{itemize}
+
+
+
 
 \section{Méthodologie}
 \label{sec:methodes}
@@ -89,7 +112,7 @@ Dans le cadre des sentiers de randonnée, des workflows existent pour utiliser l
 \end{itemize}
 
 
-\begin{figure}[h!]
+\begin{figure}[!htbp]
   \centering
   \cadre{carte_rapport.png}
   \caption{Sites retenus}
@@ -102,7 +125,7 @@ Dans le cadre des sentiers de randonnée, des workflows existent pour utiliser l
 \label{sec:resultats}
 À compléter.
 
-\begin{figure}[h!]
+\begin{figure}[!htbp]
   \centering
   \cadre{Tableau_anova.png}
   \caption{Comparaison selon la configuration des angles}
