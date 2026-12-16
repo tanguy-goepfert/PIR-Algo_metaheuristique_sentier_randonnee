@@ -1,0 +1,131 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{%
+  \renewcommand{\contentsname}{Table des matières}%
+  \renewcommand{\abstractname}{Résumé}%
+}
+
+% Cadre provisoire à la place d'une image : \cadre{nom du fichier}
+\newcommand{\cadre}[1]{\fbox{\parbox[c][3cm][c]{0.6\linewidth}{\centering\detokenize{#1}}}}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\Huge\bfseries Ordre perçu entre deux angles 3D\par}
+  \vspace{1em}
+  {\large Topométrie, lasergrammétrie et tests statistiques\par}
+  \vspace{2em}
+  Nathan Touroude\\
+  Tanguy Goepfert\\
+  Amed-Allane Louartani\\
+  Mamadou Cissé\par
+  \vspace{1.5cm}
+  \cadre{photo_groupe.jpg}\par
+  \vspace{1.5cm}
+  Commanditaire : Jean-François Hangouët\\
+  Université Gustave Eiffel -- Géodata Paris\par
+  \vfill
+  \today
+\end{titlepage}
+
+\section*{Remerciements}
+À compléter.
+
+\section*{Boussole IA}
+À compléter.
+
+\newpage
+\begin{abstract}
+À compléter.
+\end{abstract}
+
+\noindent\textbf{Mots-clés :} à compléter
+
+\begin{figure}[h!]
+  \centering
+  \cadre{figure_principe.png}
+  \caption{Principe de la comparaison perçue}
+  \label{fig:principe}
+\end{figure}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Introduction}
+\label{sec:intro}
+À compléter.
+
+\section{Contexte et état de l'art}
+\label{sec:contexte}
+À compléter.
+
+\section{Matériel et méthodes}
+\label{sec:methodes}
+
+\subsection{Matériel}
+\begin{itemize}
+  \item À compléter
+\end{itemize}
+
+\subsection{Mise en place de l'étude}
+À compléter.
+
+\begin{figure}[h!]
+  \centering
+  \cadre{carte_rapport.png}
+  \caption{Sites retenus}
+  \label{fig:carte}
+\end{figure}
+
+\subsection{Levé topométrique}
+À compléter.
+
+\subsection{Levé lasergrammétrique}
+À compléter.
+
+\subsection{Enquête perceptuelle}
+\subsubsection{Déroulé}
+À compléter.
+\subsubsection{Retour après expérience}
+À compléter.
+
+\subsection{Traitements statistiques}
+\subsubsection{Extraction et nettoyage des données}
+À compléter.
+\subsubsection{Tests statistiques}
+À compléter.
+
+\section{Résultats}
+\label{sec:resultats}
+À compléter.
+
+\begin{figure}[h!]
+  \centering
+  \cadre{Tableau_anova.png}
+  \caption{Comparaison selon la configuration des angles}
+  \label{fig:anova}
+\end{figure}
+
+\section{Améliorations possibles et difficultés rencontrées}
+\label{sec:ameliorations}
+À compléter.
+
+\section{Conclusion}
+\label{sec:conclusion}
+À compléter.
+
+\appendix
+\section{Figures complémentaires}
+À compléter.
+
+\section{Utilisation de l'IA générative}
+\label{sec:annexe-ia}
+À compléter.
+
+\end{document}
